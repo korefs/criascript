@@ -1,0 +1,70 @@
+/// The Result type — represents success (Ok) or failure (Err).
+
+pub enum Result[T, E] {
+    Ok(T)
+    Err(E)
+}
+
+impl[T, E] Result[T, E] {
+    pub fn is_ok(self) -> Bool {
+        match self { Ok(_) => true, Err(_) => false }
+    }
+
+    pub fn is_err(self) -> Bool { !self.is_ok() }
+
+    pub fn unwrap(self) -> T {
+        match self {
+            Ok(v) => v
+            Err(e) => panic("called unwrap() on Err: $e")
+        }
+    }
+
+    pub fn unwrap_err(self) -> E {
+        match self {
+            Err(e) => e
+            Ok(_) => panic("called unwrap_err() on Ok")
+        }
+    }
+
+    pub fn unwrap_or(self, default: T) -> T {
+        match self { Ok(v) => v, Err(_) => default }
+    }
+
+    pub fn map[U](self, f: fn(T) -> U) -> Result[U, E] {
+        match self { Ok(v) => Ok(f(v)), Err(e) => Err(e) }
+    }
+
+    pub fn map_err[F](self, f: fn(E) -> F) -> Result[T, F] {
+        match self { Ok(v) => Ok(v), Err(e) => Err(f(e)) }
+    }
+
+    pub fn and_then[U](self, f: fn(T) -> Result[U, E]) -> Result[U, E] {
+        match self { Ok(v) => f(v), Err(e) => Err(e) }
+    }
+
+    pub fn or_else[F](self, f: fn(E) -> Result[T, F]) -> Result[T, F] {
+        match self { Ok(v) => Ok(v), Err(e) => f(e) }
+    }
+
+    pub fn ok(self) -> Option[T] {
+        match self { Ok(v) => Some(v), Err(_) => None }
+    }
+
+    pub fn err(self) -> Option[E] {
+        match self { Ok(_) => None, Err(e) => Some(e) }
+    }
+
+    pub fn context(self, msg: String) -> Result[T, String] where E: ToString {
+        self.map_err(|e| "$msg: $e")
+    }
+}
+
+/// Trait for converting between error types.
+pub trait From[T] {
+    fn from(value: T) -> Self
+}
+
+/// Implemented automatically when From[T] is implemented.
+pub trait Into[T] {
+    fn into(self) -> T
+}

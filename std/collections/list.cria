@@ -1,0 +1,127 @@
+/// Dynamic array — the most commonly used collection.
+
+pub struct List[T] {
+    // Implemented natively in the runtime
+}
+
+impl[T] List[T] {
+    pub fn new() -> List[T] { [] }
+
+    pub fn with_capacity(n: Int) -> List[T] { [] }
+
+    pub fn len(self) -> Int { ... }
+
+    pub fn is_empty(self) -> Bool { self.len() == 0 }
+
+    pub fn push(self, item: T) { ... }
+
+    pub fn pop(self) -> Option[T] { ... }
+
+    pub fn insert(self, index: Int, item: T) { ... }
+
+    pub fn remove(self, index: Int) -> T { ... }
+
+    pub fn get(self, index: Int) -> Option[T] { ... }
+
+    pub fn first(self) -> Option[&T] { ... }
+
+    pub fn last(self) -> Option[&T] { ... }
+
+    pub fn contains(self, item: &T) -> Bool where T: Eq { ... }
+
+    pub fn sort(self) where T: Ord { ... }
+
+    pub fn sort_by(self, cmp: fn(&T, &T) -> Ordering) { ... }
+
+    pub fn reverse(self) { ... }
+
+    pub fn map[U](self, f: fn(T) -> U) -> List[U] {
+        [f(x) for x in self]
+    }
+
+    pub fn filter(self, pred: fn(&T) -> Bool) -> List[T] {
+        [x for x in self if pred(&x)]
+    }
+
+    pub fn filter_map[U](self, f: fn(T) -> Option[U]) -> List[U] {
+        let mut result = []
+        for x in self {
+            if let Some(v) = f(x) { result.push(v) }
+        }
+        result
+    }
+
+    pub fn fold[A](self, init: A, f: fn(A, T) -> A) -> A {
+        var acc = init
+        for x in self { acc = f(acc, x) }
+        acc
+    }
+
+    pub fn reduce(self, f: fn(T, T) -> T) -> Option[T] {
+        if self.is_empty() { return None }
+        var acc = self[0]
+        for x in self[1..] { acc = f(acc, x) }
+        Some(acc)
+    }
+
+    pub fn any(self, pred: fn(&T) -> Bool) -> Bool {
+        for x in self { if pred(&x) { return true } }
+        false
+    }
+
+    pub fn all(self, pred: fn(&T) -> Bool) -> Bool {
+        for x in self { if !pred(&x) { return false } }
+        true
+    }
+
+    pub fn find(self, pred: fn(&T) -> Bool) -> Option[&T] { ... }
+
+    pub fn position(self, pred: fn(&T) -> Bool) -> Option[Int] { ... }
+
+    pub fn enumerate(self) -> List[(Int, T)] {
+        var i = 0
+        self.map(|x| { let r = (i, x); i += 1; r })
+    }
+
+    pub fn zip[U](self, other: List[U]) -> List[(T, U)] { ... }
+
+    pub fn flatten(self) -> List[T] where T: IntoIterator { ... }
+
+    pub fn flat_map[U](self, f: fn(T) -> List[U]) -> List[U] {
+        self.map(f).flatten()
+    }
+
+    pub fn chunk(self, size: Int) -> List[List[T]] { ... }
+
+    pub fn windows(self, size: Int) -> List[&[T]] { ... }
+
+    pub fn dedup(self) -> List[T] where T: Eq { ... }
+
+    pub fn unique(self) -> List[T] where T: Eq + Hash { ... }
+
+    pub fn join(self, sep: String) -> String where T: ToString { ... }
+
+    pub fn sum(self) -> T where T: Add + Default { ... }
+
+    pub fn min(self) -> Option[T] where T: Ord { ... }
+
+    pub fn max(self) -> Option[T] where T: Ord { ... }
+
+    pub fn min_by[K: Ord](self, key: fn(&T) -> K) -> Option[T] { ... }
+
+    pub fn max_by[K: Ord](self, key: fn(&T) -> K) -> Option[T] { ... }
+
+    pub fn extend(self, other: List[T]) { ... }
+
+    pub fn concat(self, other: List[T]) -> List[T] { ... }
+
+    pub fn slice(self, range: Range[Int]) -> &[T] { ... }
+
+    pub fn clone(self) -> List[T] { ... }
+
+    pub fn iter(self) -> ListIter[T] { ... }
+
+    pub fn iter_mut(self) -> ListIterMut[T] { ... }
+}
+
+pub enum Ordering { Less, Equal, Greater }

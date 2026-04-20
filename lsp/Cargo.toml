@@ -1,0 +1,23 @@
+[package]
+name        = "cria-lsp"
+description = "Cria Language Server Protocol implementation"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cria-lsp"
+path = "src/main.rs"
+
+[dependencies]
+cria-compiler = { path = "../compiler" }
+anyhow.workspace  = true
+serde.workspace   = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# LSP framework
+tower-lsp   = "0.20"
+tokio       = { version = "1", features = ["full"] }
+serde_json  = "1.0"

@@ -1,0 +1,15 @@
+[package]
+name        = "cria-runtime"
+description = "The Cria language runtime (VM + GC + async scheduler)"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+name = "cria_runtime"
+path = "src/lib.rs"
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace   = true

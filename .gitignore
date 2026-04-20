@@ -1,0 +1,28 @@
+# Rust / Cargo
+/target
+Cargo.lock
+
+# Cria build artifacts
+/.cria
+/target
+
+# Editor
+.vscode/settings.json
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+
+# Generated docs
+/docs/html
+
+# VS Code extension build
+/vscode-extension/out
+/vscode-extension/node_modules
+/vscode-extension/*.vsix

@@ -1,0 +1,69 @@
+/// The Option type — represents an optional value.
+/// None means no value; Some(T) means a value is present.
+
+pub enum Option[T] {
+    Some(T)
+    None
+}
+
+impl[T] Option[T] {
+    pub fn is_some(self) -> Bool {
+        match self { Some(_) => true, None => false }
+    }
+
+    pub fn is_none(self) -> Bool { !self.is_some() }
+
+    pub fn unwrap(self) -> T {
+        match self {
+            Some(v) => v
+            None => panic("called unwrap() on None")
+        }
+    }
+
+    pub fn unwrap_or(self, default: T) -> T {
+        match self { Some(v) => v, None => default }
+    }
+
+    pub fn unwrap_or_else(self, f: fn() -> T) -> T {
+        match self { Some(v) => v, None => f() }
+    }
+
+    pub fn map[U](self, f: fn(T) -> U) -> Option[U] {
+        match self { Some(v) => Some(f(v)), None => None }
+    }
+
+    pub fn and_then[U](self, f: fn(T) -> Option[U]) -> Option[U] {
+        match self { Some(v) => f(v), None => None }
+    }
+
+    pub fn or(self, other: Option[T]) -> Option[T] {
+        match self { Some(_) => self, None => other }
+    }
+
+    pub fn or_else(self, f: fn() -> Option[T]) -> Option[T] {
+        match self { Some(_) => self, None => f() }
+    }
+
+    pub fn filter(self, pred: fn(&T) -> Bool) -> Option[T] {
+        match self {
+            Some(v) if pred(&v) => Some(v)
+            _ => None
+        }
+    }
+
+    pub fn ok_or[E](self, err: E) -> Result[T, E] {
+        match self { Some(v) => Ok(v), None => Err(err) }
+    }
+
+    pub fn ok_or_else[E](self, f: fn() -> E) -> Result[T, E] {
+        match self { Some(v) => Ok(v), None => Err(f()) }
+    }
+
+    pub fn flatten(self) -> Option[T] where T: Option[_] {
+        match self { Some(inner) => inner, None => None }
+    }
+
+    pub fn take(self) -> (Option[T], Option[T]) {
+        (self, None)
+    }
+}

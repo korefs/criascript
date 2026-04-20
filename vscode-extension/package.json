@@ -1,0 +1,57 @@
+{
+  "name": "cria-language",
+  "displayName": "Cria",
+  "description": "Cria language support for Visual Studio Code",
+  "version": "0.1.0",
+  "publisher": "crialang",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:cria"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [{
+      "id": "cria",
+      "aliases": ["Cria", "cria"],
+      "extensions": [".cria"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "cria",
+      "scopeName": "source.cria",
+      "path": "./syntaxes/cria.tmLanguage.json"
+    }],
+    "commands": [
+      { "command": "cria.build", "title": "Cria: Build" },
+      { "command": "cria.run",   "title": "Cria: Run" },
+      { "command": "cria.test",  "title": "Cria: Test" },
+      { "command": "cria.fmt",   "title": "Cria: Format" }
+    ],
+    "configuration": {
+      "title": "Cria",
+      "properties": {
+        "cria.lsp.path": {
+          "type": "string",
+          "default": "cria-lsp",
+          "description": "Path to the cria-lsp binary"
+        },
+        "cria.hints.inlay": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inlay type hints"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.0"
+  }
+}
