@@ -1,6 +1,7 @@
 # Cria
 
 > A modern, statically typed, compiled programming language.
+> It was created to evolve with my learning about Rust. So, test it just for fun.
 > "Code that reads like thought, runs like metal."
 
 ## Quick Start
